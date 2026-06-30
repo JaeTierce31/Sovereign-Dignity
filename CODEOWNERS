@@ -1,0 +1,34 @@
+# This is the CODEOWNERS file for the HMIS Platform monorepo.
+# It specifies individuals or teams that own certain parts of the codebase.
+# When a pull request modifies code owned by a designated owner, that owner
+# will be automatically requested for review.
+
+# Default owners for the entire repository
+* @JaeTierce31
+
+# Mobile application owners
+/apps/inspector-mobile/ @JaeTierce31
+
+# Backend services owners
+/services/api-gateway/ @JaeTierce31
+/services/ledger/ @JaeTierce31
+/services/verifier/ @JaeTierce31
+/services/report-generator/ @JaeTierce31
+
+# Shared packages owners
+/packages/shared-types/ @JaeTierce31
+/packages/crypto/ @JaeTierce31
+/packages/sdk/ @JaeTierce31
+
+# Database owners
+/database/ @JaeTierce31
+
+# Infrastructure owners
+/infrastructure/ @JaeTierce31
+
+# Specifications and documentation owners
+/specifications/ @JaeTierce31
+/docs/ @JaeTierce31
+
+# CI/CD owners
+/.github/workflows/ @JaeTierce31
