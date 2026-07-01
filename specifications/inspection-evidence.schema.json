@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sovereign-dignity/specifications/inspection-evidence.schema.json",
+  "title": "InspectionEvidence",
+  "description": "One piece of hashed, chained evidence captured on-device by an inspector, per docs/adr/002-cryptographic-evidence.md. Mirrors packages/shared-types/src/domain.ts's InspectionEvidence type — keep both in sync.",
+  "type": "object",
+  "required": ["id", "unitId", "capturedBy", "capturedAt", "kind", "evidenceHash", "previousHash", "nspireArea"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string" },
+    "unitId": { "type": "string" },
+    "capturedBy": { "type": "string", "description": "ActorRef.id of the inspector" },
+    "capturedAt": { "type": "string", "format": "date-time" },
+    "kind": { "type": "string", "enum": ["photo", "document", "audio", "note"] },
+    "evidenceHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the raw evidence bytes — see the evidence.hash_immutability invariant."
+    },
+    "previousHash": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Hash of the previous evidence item in this unit's chain, or null for the first item — see evidence.chain_of_custody."
+    },
+    "nspireArea": {
+      "type": "string",
+      "enum": ["site", "building_exterior", "building_systems", "unit", "common_areas"]
+    }
+  }
+}

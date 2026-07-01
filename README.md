@@ -27,6 +27,19 @@ The platform adopts a microservices architecture with a mobile-first approach. K
 
 This section will be expanded as the project progresses. Currently, the monorepo is being bootstrapped with foundational files and specifications.
 
+## Kernel Integration
+
+This platform is the **Housing** domain in a merge with the sibling
+`Sovereign-Dominion` structural-compliance platform: both submit `Intent`s
+through the same shared verification kernel (`@sovereign/kernel`) —
+`Intent → Gate → Verify → Execute → Observe → Seal` — differing only in the
+handlers and invariants each domain registers. See
+[`docs/adr/004-kernel-integration.md`](docs/adr/004-kernel-integration.md) for
+why and how, [`constitution/`](constitution/) for this platform's
+machine-checkable invariants, and `Sovereign-Dominion`'s
+[`docs/UNIFICATION.md`](https://github.com/JaeTierce31/Sovereign-Dominion/blob/main/docs/UNIFICATION.md)
+for the full merge spec.
+
 ## Development Model: Specification-First
 
 We adhere to a specification-first development model, where formal specifications drive the implementation. This ensures clarity, consistency, and verifiability across all components.
