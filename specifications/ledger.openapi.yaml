@@ -1,0 +1,97 @@
+openapi: 3.0.3
+info:
+  title: Sovereign Dignity — Ledger Service
+  version: 0.1.0-draft
+  description: >
+    Stub API for the `services/ledger` Rust service (see README.md's
+    technology stack and docs/adr/001-specification-first.md's spec-first
+    model). Submits inspection evidence through the kernel's Intent loop
+    (docs/adr/004-kernel-integration.md) and exposes the resulting
+    tamper-evident audit chain. Draft — not yet implemented.
+
+paths:
+  /v1/units/{unitId}/evidence:
+    post:
+      operationId: submitEvidence
+      summary: >
+        Submit one piece of inspection evidence for a dwelling unit. Wrapped
+        as an `inspection.submit_evidence` Intent through the kernel; gated
+        by inspector.credential_valid, evidence.hash_immutability, and
+        evidence.chain_of_custody before it is appended to the audit chain.
+      parameters:
+        - name: unitId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './inspection-evidence.schema.json'
+      responses:
+        '201':
+          description: Evidence accepted, gated, and sealed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KernelSubmitResult'
+        '409':
+          description: >
+            Blocked by the gate (e.g. expired inspector credential, broken
+            chain of custody). See `violations` in the response body.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KernelSubmitResult'
+
+  /v1/units/{unitId}/chain:
+    get:
+      operationId: getEvidenceChain
+      summary: Get a dwelling unit's tamper-evident evidence chain and its current root.
+      parameters:
+        - name: unitId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The unit's evidence chain.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvidenceChain'
+
+components:
+  schemas:
+    KernelSubmitResult:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [sealed, blocked, proof_failed, no_handler, error]
+        violations:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              onViolation: { type: string, enum: [block, rollback] }
+              rationale: { type: string }
+        seal:
+          type: object
+          description: Present when status is "sealed" — see @sovereign/kernel's seal.js.
+
+    EvidenceChain:
+      type: object
+      required: [unitId, root, length]
+      properties:
+        unitId: { type: string }
+        root:
+          type: string
+          description: The current Moloch-MMR-style audit root for this unit's chain.
+        length:
+          type: integer

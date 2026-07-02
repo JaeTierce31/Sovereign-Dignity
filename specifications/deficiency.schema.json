@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sovereign-dignity/specifications/deficiency.schema.json",
+  "title": "Deficiency",
+  "description": "A finding recorded against a dwelling unit's NSPIRE inspection. Mirrors packages/shared-types/src/domain.ts's Deficiency type — keep both in sync.",
+  "type": "object",
+  "required": ["id", "unitId", "area", "description", "evidenceImpliedSeverity", "recordedSeverity", "evidenceIds"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string" },
+    "unitId": { "type": "string" },
+    "area": {
+      "type": "string",
+      "enum": ["site", "building_exterior", "building_systems", "unit", "common_areas"]
+    },
+    "description": { "type": "string" },
+    "evidenceImpliedSeverity": {
+      "type": "string",
+      "enum": ["life_threatening", "severe", "moderate", "low"],
+      "description": "The severity the evidence supports — see the deficiency.severity_disclosure invariant."
+    },
+    "recordedSeverity": {
+      "type": "string",
+      "enum": ["life_threatening", "severe", "moderate", "low"],
+      "description": "The severity actually recorded on the finalized inspection. Must not be lower (less severe) than evidenceImpliedSeverity."
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    }
+  }
+}
