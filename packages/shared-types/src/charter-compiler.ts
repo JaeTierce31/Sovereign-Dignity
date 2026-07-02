@@ -26,7 +26,7 @@
 //   args       := (arg (',' arg)*)?
 //   arg        := IDENT '=>' expr | expr
 
-import { placeholderHash } from './placeholder-hash.ts';
+import { hash } from './hash.ts';
 import type { GateContext, Invariant, ViolationAction } from './kernel-contract.ts';
 
 // ── Tokenizer ────────────────────────────────────────────────────────────
@@ -260,7 +260,7 @@ function looseEquals(a: unknown, b: unknown): boolean {
   return a === b;
 }
 
-function sha256Builtin(x: unknown): string { return placeholderHash(x); }
+function sha256Builtin(x: unknown): string { return hash(x); }
 function allBuiltin(arr: unknown, pred: (x: unknown) => unknown): boolean {
   return Array.isArray(arr) && arr.every((x) => truthy(pred(x)));
 }
