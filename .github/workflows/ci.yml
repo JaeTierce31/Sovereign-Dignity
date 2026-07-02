@@ -1,0 +1,28 @@
+name: HMIS Platform CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+
+env:
+  NODE_VERSION: '22'
+
+jobs:
+  shared-types:
+    # packages/shared-types is the only code in this repo so far (per ADR-001,
+    # spec-first: apps/inspector-mobile and services/* aren't scaffolded yet).
+    # Typechecks the mirrored @sovereign/kernel contract + NSPIRE domain types,
+    # and runs the charter-compiler test against constitution/charter.housing-inspection.yaml.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/shared-types
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}' }
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm test
