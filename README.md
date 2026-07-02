@@ -38,7 +38,9 @@ handlers and invariants each domain registers. See
 why and how, [`constitution/`](constitution/) for this platform's
 machine-checkable invariants, and `Sovereign-Dominion`'s
 [`docs/UNIFICATION.md`](https://github.com/JaeTierce31/Sovereign-Dominion/blob/main/docs/UNIFICATION.md)
-for the full merge spec.
+for the full merge spec. `constitution/`'s invariants aren't just prose:
+`packages/shared-types/src/charter-compiler.ts` compiles them into real,
+tested predicates (`npm test --prefix packages/shared-types`).
 
 ## Development Model: Specification-First
 

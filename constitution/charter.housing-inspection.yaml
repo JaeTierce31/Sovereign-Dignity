@@ -19,8 +19,8 @@ invariants:
       Once evidence (photo, document, audio) is hashed on-device, the stored hash may
       never be recomputed or overwritten — only appended alongside a new evidence item.
     appliesWhen: "action == 'inspection.submit_evidence'"
-    mustHold: "intent.payload.evidence.evidenceHash != null
-               && intent.payload.evidence.evidenceHash == sha256(intent.payload.evidence.bytes)"
+    mustHold: "intent.payload.evidenceHash != null
+               && intent.payload.evidenceHash == sha256(intent.payload.evidenceBytes)"
     onViolation: block
 
   - id: evidence.chain_of_custody
@@ -28,7 +28,7 @@ invariants:
       Every evidence item must link to the previous entry in its unit's evidence chain
       (Merkle/hash-chain), so no item can be inserted, reordered, or removed silently.
     appliesWhen: "action == 'inspection.submit_evidence'"
-    mustHold: "intent.payload.evidence.previousHash == subject.evidenceChain.lastHash"
+    mustHold: "intent.payload.previousHash == subject.evidenceChain.lastHash"
     onViolation: block
 
   - id: inspector.credential_valid

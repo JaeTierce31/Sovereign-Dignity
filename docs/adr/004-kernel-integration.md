@@ -101,3 +101,19 @@ NSPIRE housing inspection, not homeless-services HMIS. It adopts
 `@sovereign/kernel`'s `Intent`/`Invariant`/`CapabilityRegistration`/`Seal`
 contract and layers its own NSPIRE-specific invariants and payload types on
 top, consistent with `Sovereign-Dominion`'s `docs/UNIFICATION.md`.
+
+## Addendum: the type-duplication risk already materialized once
+
+`packages/shared-types/src/charter-compiler.ts` (a TypeScript port of
+`Sovereign-Dominion`'s `kernel/src/charter-compiler.js`, added after this ADR
+was first accepted) compiles `constitution/charter.housing-inspection.yaml`'s
+invariants into real, callable predicates and tests them against constructed
+`Intent`s. Doing that surfaced exactly the drift risk flagged above: this
+charter's `evidence.hash_immutability` / `evidence.chain_of_custody`
+invariants referenced `intent.payload.evidence.*` (a wrapped shape), while
+`packages/shared-types/src/domain.ts`'s `SubmitEvidencePayload` and
+Dominion's own (already-corrected) sibling charter both treat
+`intent.payload` as *being* the evidence record directly. Both this charter
+and `SubmitEvidencePayload` are now fixed to the flat shape. This is the
+argument for compiling the charter rather than treating it as prose: the
+mismatch was invisible until something actually tried to evaluate it.

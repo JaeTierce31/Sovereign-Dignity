@@ -59,10 +59,17 @@ export interface Attestation {
   attestedAt: string;
 }
 
-/** Intent.payload shape for the `inspection.submit_evidence` action. */
-export interface SubmitEvidencePayload {
-  evidence: InspectionEvidence;
-}
+/**
+ * Intent.payload shape for the `inspection.submit_evidence` action: the
+ * payload *is* the evidence record directly (flat), not wrapped under an
+ * `evidence` key — this must match constitution/charter.housing-inspection.yaml's
+ * invariants, which read `intent.payload.evidenceHash` /
+ * `intent.payload.previousHash` directly. (An earlier draft of this type
+ * wrapped it in `{ evidence: InspectionEvidence }`; Sovereign-Dominion's
+ * kernel/test/charter-compiler.test.mjs caught the mismatch when it compiled
+ * the real charter against a constructed Intent.)
+ */
+export type SubmitEvidencePayload = InspectionEvidence;
 
 /** Intent.payload shape for the `inspection.finalize` action. */
 export interface FinalizeInspectionPayload {
