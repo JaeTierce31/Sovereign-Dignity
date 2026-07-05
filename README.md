@@ -1,4 +1,12 @@
-# HMIS Platform Monorepo
+# Sovereign-Dignity — HMIS Platform Monorepo
+
+> Part of the **Sovereign Ecosystem** — the Housing / HUD NSPIRE inspection domain on
+> the shared `@sovereign/kernel` verification substrate. This repository is the
+> continuation of the earlier `hmis-platform` repo (its scaffold became this repo's
+> first real commit; all work since lands here). See
+> [`docs/ECOSYSTEM.md`](docs/ECOSYSTEM.md) for this repo's place in the ecosystem and
+> [`Sovereign-Dominion/docs/ECOSYSTEM.md`](https://github.com/JaeTierce31/Sovereign-Dominion/blob/main/docs/ECOSYSTEM.md)
+> for the full six-repo map.
 
 ## Project Overview
 
