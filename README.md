@@ -35,7 +35,10 @@ through the same shared verification kernel (`@sovereign/kernel`) —
 `Intent → Gate → Verify → Execute → Observe → Seal` — differing only in the
 handlers and invariants each domain registers. See
 [`docs/adr/004-kernel-integration.md`](docs/adr/004-kernel-integration.md) for
-why and how, [`constitution/`](constitution/) for this platform's
+why and how, [`docs/adr/005-trust-model-no-zk.md`](docs/adr/005-trust-model-no-zk.md)
+for why this domain ships on signatures + Merkle and deliberately scopes
+zero-knowledge out (it has no client PII to hide),
+[`constitution/`](constitution/) for this platform's
 machine-checkable invariants, and `Sovereign-Dominion`'s
 [`docs/UNIFICATION.md`](https://github.com/JaeTierce31/Sovereign-Dominion/blob/main/docs/UNIFICATION.md)
 for the full merge spec. `constitution/`'s invariants aren't just prose:
